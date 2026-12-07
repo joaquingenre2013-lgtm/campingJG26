@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Encendedores</title>
+	<meta name="description" content="Información sobre encendedores">
+    <meta name="keywords" content="camping, productos para camping, artículos de camping, camping Anisacate, camping Alta Gracia, camping Valle de Anisacate, Córdoba">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="geo.region" content="AR-X">
+    <meta name="geo.placename" content="Anisacate, Alta Gracia, Valle de Anisacate, Córdoba">
+    <!-- ADAPTACIÓN PARA CELULARES -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 70px 10px 10px; /* 70px arriba: espacio para el botón del menú */
+            width: 100%;
+            overflow-x: hidden;
+        }
+        img, video {
+            max-width: 100%;
+            height: auto;
+        }
+        button, a {
+            max-width: 100%;
+        }
+        .contenedor {
+            width: 100%;
+            max-width: 100%;
+            margin: auto;
+        }
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            h1 { font-size: 28px; }
+            h2 { font-size: 23px; }
+            p { font-size: 16px; }
+            .boton { width: 100%; margin: 5px 0; }
+            .contenedor { width: 100%; padding: 10px; }
+            table { width: 100%; overflow-x: auto; display: block; }
+        }
+    </style>
+    <!-- LÍNEAS (hr) -->
+    <style>
+        /* Línea negra continua */
+        hr {
+            border: none;
+            border-top: 1px solid black;
+            margin: 20px 0;
+        }
+        /* Línea punteada configurable */
+        hr.punteada {
+            --color: #333;     /* color de las rayitas */
+            --largo: 5px;      /* largo de cada rayita */
+            --espacio: 6px;    /* espacio entre rayitas */
+            --grosor: 1px;     /* grosor de la línea */
+            --ancho: 100%;     /* ancho total de la línea */
+            border: none;
+            height: var(--grosor);
+            width: var(--ancho);
+            margin: 20px auto;
+            background: repeating-linear-gradient(
+                to right,
+                var(--color) 0,
+                var(--color) var(--largo),
+                transparent var(--largo),
+                transparent calc(var(--largo) + var(--espacio))
+            );
+        }
+    </style>
+    <!-- MENÚ DE 3 RAYITAS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        #boton-menu {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            width: 44px;
+            height: 44px;
+            background: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        #boton-menu span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+        /* Capa gris que tapa la pantalla al abrir el menú */
+        #fondo-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* 0.5 = oscuridad (0.3 más suave, 0.7 más oscura) */
+            z-index: 999;
+            display: none;
+        }
+        #fondo-menu.abierto {
+            display: block;
+        }
+        /* Menú desplegable con fondo negro */
+        #menu {
+            position: fixed;
+            top: 60px;
+            left: 10px;
+            z-index: 1000;
+            background: black;
+            border: 2px solid #555;
+            border-radius: 6px;
+            padding: 5px 0;
+            display: none;
+            min-width: 180px;
+        }
+        #menu.abierto {
+            display: block;
+        }
+        #menu a {
+            display: block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+        }
+        #menu a:hover {
+            background: #333;
+            color: #ffa07a;
+        }
+        /* Al llegar a una sección, queda un poco debajo del borde */
+        section {
+            scroll-margin-top: 70px;
+        }
+    </style>
+    <!-- VIDEO -->
+    <style>
+        .video-contenedor {
+            display: inline-block;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+        .video-contenedor video {
+            width: 600px;
+            max-width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+    </style>
+    <!-- COMENTARIOS -->
+    <style>
+        .comentarios {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px solid #0000ff;
+            border-radius: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #ffa07a;
+        }
+        .comentarios h2 { text-align: center; }
+        #nombre, #comentario, .editar-texto {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+        #comentario { height: 100px; resize: vertical; }
+        .editar-texto { height: 80px; resize: vertical; }
+        .estrellas { font-size: 35px; cursor: pointer; margin-bottom: 15px; }
+        .estrellas span { color: #ccc; }
+        .estrellas span.seleccionada { color: gold; }
+        .comentarios button {
+            padding: 10px 18px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .comentarios button:hover { background: #0056b3; }
+        .comentarios button:disabled { background: #888; cursor: not-allowed; }
+        .comentario-publicado {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff5ee;
+        }
+        .comentario-publicado .estrellas-mostradas { color: gold; }
+        .comentario-publicado small { color: #666; }
+        .acciones { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .acciones button { padding: 6px 12px; font-size: 14px; }
+        .acciones .btn-borrar { background: #d9534f; }
+        .acciones .btn-borrar:hover { background: #b52b27; }
+        .acciones .btn-cancelar { background: #777; }
+        .estrellas-edicion { font-size: 28px; cursor: pointer; margin-bottom: 10px; }
+        .estrellas-edicion span { color: #ccc; }
+        .estrellas-edicion span.seleccionada { color: gold; }
+    </style>
+    <!-- BOTÓN DE WHATSAPP -->
+    <style>
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #008000;
+            color: black;
+            padding: 14px 26px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            transition: background .2s, transform .2s;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe5b;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+    </style>
+</head>
+<body bgcolor="#ff8c00">
+<!-- BOTÓN, CAPA GRIS Y MENÚ -->
+<button id="boton-menu" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+</button>
+<div id="fondo-menu"></div>
+<nav id="menu">
+    <a href="#bienvenida">Bienvenida</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#ventajas-y-desventajas">Ventajas y desventajas</a>
+    <a href="#encendido">Encendido</a>
+    <a href="#nuestro-producto">Nuestro producto</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="#comentarios">Comentarios</a>
+    <a href="#consultas">Consultas</a>
+</nav>
+<font size="7" color="white">Encendedores</font><hr>
+<!--=======BIENVENIDA=======-->
+<section id="bienvenida">
+Bienvenidos a nuestra sección de encendedores. En esta parte les vamos a contar sobre ellos, sus características, funciones, usos, ventajas y desventajas,etc.</section>
+<!--=======CARACTERÍSTICAS=======-->
+<section id="características">
+	<hr class="punteada">
+<font size="5" color="blue">Características:</font>
+<ul>
+	<li><font size="4" color="DarkOrchid">Fabricante:</font> Candela (revendido por JG26)</li>
+	<li><font size="4" color="DarkOrchid">Uso:</font> Sirve principalmente para <b>generar una llama o chispa controlada</b> de forma rápida y segura para iniciar fuego o aplicar calor localizado en distintos entornos.</li>
+	<li><font size="4" color="DarkOrchid">Precausiones:</font> <b>Mantené siempre la llama lejos de tu cuerpo y de materiales inflamables</b>, y <b>nunca lo dejes prendido por más de 10 segundos</b> seguidos. Mentener <b>fuera del alcance de los niños</b> y <b>lejos de fuentes de calor o del sol directo</b> para evitar que explote.</li>
+	<li><font size="4" color="DarkOrchid">Contenido:</font> 1 unidad (aproximadamente 3 o 5 ml).</li>
+	<li><font size="4" color="DarkOrchid">Ingredientes/materiales:</font> Gas butano, plásticos resistentes, y metales</li>
+	<li><font size="4" color="DarkOrchid">Partes:</font></li></ul>
+	<img src="partes.png" width="370" height="370">
+
+<!-- SCRIPT DEL MENÚ (al final del body) -->
+<script>
+    const boton = document.getElementById("boton-menu");
+    const menu = document.getElementById("menu");
+    const fondo = document.getElementById("fondo-menu");
+    function cerrarMenu() {
+        menu.classList.remove("abierto");
+        fondo.classList.remove("abierto");
+    }
+    // Abrir y cerrar con las 3 rayitas
+    boton.addEventListener("click", () => {
+        menu.classList.toggle("abierto");
+        fondo.classList.toggle("abierto");
+    });
+    // Tocar la parte gris cierra el menú
+    fondo.addEventListener("click", cerrarMenu);
+    // Al elegir una opción, el menú se cierra solo
+    menu.querySelectorAll("a").forEach(enlace => {
+        enlace.addEventListener("click", cerrarMenu);
+    });
+</script>
+</body>
+</html>

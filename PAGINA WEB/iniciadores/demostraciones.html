@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Demostraciones de iniciadores</title>
+</head>
+<body bgcolor="#f08080">
+<img src="demos_1coll.jpeg" width="500" height="650">
+<br><br>
+<div class="video-contenedor">
+        <video controls>
+            <source src="video_iniciador.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de videos.
+        </video><br><br>
+Si ha comprado nuestro producto, lo invitamos a dejar un comentario opcional:<center><a href="https://docs.google.com/forms/d/e/1FAIpQLSdaCu0JOSEq-xz0W8goDL3DVUobCLT1JnZ8GscgMmKPaIDzbw/viewform?usp=publish-editor"><h2>Deja tu comentario opcional.</h2></a>(formulario de google)</center>
+    </p>
+    <section id="seccion-comentarios" style="max-width: 750px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif;">
+    <h3>Iniciadores de fuego — Comentarios</h3>
+    <div id="lista-comentarios">Cargando comentarios...</div>
+</section>
+
+<script>
+    const URL_COMENTARIOS = "https://script.google.com/macros/s/AKfycbxDwzqgCJ9VFbCQpi6pErDzD1enXcSlRhNh-zs5MVQl6Lisyk-Z1Y9PMpEnVZP5AfZFQw/exec";
+
+    function escaparTexto(texto) {
+        const div = document.createElement("div");
+        div.textContent = texto ?? "";
+        return div.innerHTML;
+    }
+
+    async function cargarComentarios() {
+        const contenedor = document.getElementById("lista-comentarios");
+        try {
+            const respuesta = await fetch(URL_COMENTARIOS);
+            if (!respuesta.ok) throw new Error("Error al cargar");
+            const comentarios = await respuesta.json();
+
+            if (!Array.isArray(comentarios) || comentarios.length === 0) {
+                contenedor.innerHTML = "<p>Todavía no hay comentarios.</p>";
+                return;
+            }
+
+            const invertidos = [...comentarios].reverse();
+
+            contenedor.innerHTML = invertidos.map(item => {
+                const fechaHtml = item.fechaHora
+                    ? `<div style="font-size: 12px; color: #666; margin-bottom: 10px;">Fecha y hora: ${escaparTexto(item.fechaHora)}</div>`
+                    : "";
+
+                const bloques = (item.respuestas || []).map(par => `
+                    <div style="margin-bottom: 8px;">
+                        <div style="font-weight: bold; color: #333;">${escaparTexto(par.pregunta)}</div>
+                        <div style="color: #555; white-space: pre-line;">${escaparTexto(par.respuesta)}</div>
+                    </div>
+                `).join("");
+
+                return `
+                    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; background: #fafafa;">
+                        ${fechaHtml}
+                        ${bloques}
+                    </div>
+                `;
+            }).join("");
+        } catch (err) {
+            contenedor.innerHTML = "<p>No se pudieron cargar los comentarios en este momento.</p>";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarComentarios);
+</script>
+</body>
+</html>
