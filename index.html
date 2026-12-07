@@ -1,96 +1,80 @@
 <!DOCTYPE html>
-<html lang="es"></html>
+<html lang="es">
 <head>
-    <head>
     <meta charset="UTF-8">
-<link rel="icon" href="icono.png">
-   <title>Equipamiento para camping | JG26</title>
-<meta name="description" content="Equipamiento y artículos para disfrutar del camping y la naturaleza.Productos para camping en Anisacate, Alta Gracia y Valle de Anisacate, Córdoba.">
+    <link rel="icon" href="icono.png">
+    <title>Equipamiento para camping | JG26</title>
+    <meta name="description" content="Equipamiento y artículos para disfrutar del camping y la naturaleza. Productos para camping en Anisacate, Alta Gracia y Valle de Anisacate, Córdoba.">
+    <meta name="keywords" content="camping, productos para camping, artículos de camping, camping Anisacate, camping Alta Gracia, camping Valle de Anisacate, Córdoba">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="geo.region" content="AR-X">
+    <meta name="geo.placename" content="Anisacate, Alta Gracia, Valle de Anisacate, Córdoba">
+    <style>
+        /* Adaptación para celulares */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-<meta name="keywords" content="camping, productos para camping, artículos de camping, camping Anisacate, camping Alta Gracia, camping Valle de Anisacate, Córdoba">
+        body {
+            margin: 0;
+            padding: 10px;
+            width: 100%;
+            overflow-x: hidden;
+        }
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        img, video {
+            max-width: 100%;
+            height: auto;
+        }
 
-<meta name="geo.region" content="AR-X">
-<meta name="geo.placename" content="Anisacate, Alta Gracia, Valle de Anisacate, Córdoba">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        button, a {
+            max-width: 100%;
+        }
 
-<style>
-/* Adaptación para celulares */
-* {
-    box-sizing: border-box;
-}
+        .contenedor {
+            width: 100%;
+            max-width: 100%;
+            margin: auto;
+        }
 
-body {
-    margin: 0;
-    padding: 10px;
-    width: 100%;
-    overflow-x: hidden;
-}
+        @media (max-width: 600px) {
+            body {
+                font-size: 16px;
+            }
 
-/* Imágenes */
-img {
-    max-width: 100%;
-    height: auto;
-}
+            h1 {
+                font-size: 28px;
+            }
 
-/* Videos */
-video {
-    max-width: 100%;
-    height: auto;
-}
+            h2 {
+                font-size: 23px;
+            }
 
-/* Botones */
-button, a {
-    max-width: 100%;
-}
+            p {
+                font-size: 16px;
+            }
 
-/* Cuadros y contenido */
-.contenedor {
-    width: 100%;
-    max-width: 100%;
-    margin: auto;
-}
+            .boton {
+                width: 100%;
+                margin: 5px 0;
+            }
 
-/* Para celulares */
-@media (max-width: 600px) {
-
-    body {
-        font-size: 16px;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-    p {
-        font-size: 16px;
-    }
-
-    .boton {
-        width: 100%;
-        margin: 5px 0;
-    }
-
-    .contenedor {
-        width: 100%;
-        padding: 10px;
-    }
-}
-</style>
-
+            .contenedor {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body background="camping.PNG">
 
 <center>
-<font size="9" color="red">BIENVENIDOS</font>
-</center><font color="white">
-    Hola, bienvenidos a nuestra página web sobre productos para camping. Acá vamos a aportar información sobre iniciadores de fuego, alcohol en gel, etc. A continuación, seleccione una sección (que son los siguientes botones) de la cual aparecerán subsecciones de nuestros productos, tanto caseros como revendidos:</font>
+    <font size="9" color="red">BIENVENIDOS</font>
+</center>
+<font color="white">
+    Hola, bienvenidos a nuestra página web sobre productos para camping. Acá vamos a aportar información sobre iniciadores de fuego, alcohol en gel, etc. A continuación, seleccione una sección (que son los siguientes botones) de la cual aparecerán subsecciones de nuestros productos, tanto caseros como revendidos:
+</font>
 
 <br><br>
 
@@ -127,7 +111,7 @@ button, a {
     }
 
     .productos {
-        background-image: url("para_fuego.jpeg");
+        background-image: url("iniciadores/para_fuego.jpeg");
         color: white;
     }
 
@@ -141,7 +125,6 @@ button, a {
         z-index: 10;
     }
 
-    /* Flecha (solo para productos) */
     .flecha {
         position: absolute;
         top: 8px;
@@ -162,7 +145,6 @@ button, a {
         transform: rotate(180deg);
     }
 
-    /* Menú desplegable (solo para productos) */
     .menu-productos {
         display: none;
         position: absolute;
@@ -186,26 +168,21 @@ button, a {
 </style>
 
 <div class="contenedor-botones">
-
-    <!-- Botón Productos (con flecha y menú) -->
     <div class="tarjeta">
         <a class="boton productos" href="Productos_para_el_fuego.html">
             <span class="nombre">Productos para el fuego<sup><br><font size="3">(Presione aquí)</font></sup></span>
         </a>
-
-        <button class="flecha" aria-label="Ver productos">▼</button>
-
+        <button class="flecha" aria-label="Ver productos" type="button">▼</button>
         <ul class="menu-productos">
             <li>Iniciadores de fuego</li>
         </ul>
     </div>
 
-    <!-- Botón Combos (fondo amarillo, SIN flecha ni menú) -->
     <div class="tarjeta">
         <a class="boton combos" href="Combos.html">
-           <span class="nombre">Combos y ofertas<br><sup><font size="3">(Presione aquí)</font></sup></span></a>
+            <span class="nombre">Combos y ofertas<br><sup><font size="3">(Presione aquí)</font></sup></span>
+        </a>
     </div>
-
 </div>
 
 <script>
@@ -223,22 +200,23 @@ button, a {
         }
     });
 </script>
+
 <center>
     <sub>
         <font color="white">
-            Se ruega que antes de preguntar por nuestro chat, que lea nuestros 
+            Se ruega que antes de preguntar por nuestro chat, que lea nuestros
         </font>
     </sub>
     <a href="Terminos_condiciones_y_aclaraciones.html"
-   style="color: #ff0000;"
-   onclick="window.open(
-       this.href,
-       'ventana',
-       'width=800,height=600,left=' + ((screen.width-800)/2) +
-       ',top=' + ((screen.height-600)/2)
-   ); return false;">
-    <sub>terminos, condiciones y aclaraciones.</sub>
-</a>
+       style="color: #ff0000;"
+       onclick="window.open(
+           this.href,
+           'ventana',
+           'width=800,height=600,left=' + ((screen.width-800)/2) +
+           ',top=' + ((screen.height-600)/2)
+       ); return false;">
+        <sub>terminos, condiciones y aclaraciones.</sub>
+    </a>
 </center>
 </body>
 </html>
